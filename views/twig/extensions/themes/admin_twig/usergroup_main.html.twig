@@ -1,0 +1,20 @@
+{% extends "usergroup_main.html.twig" %}
+
+{% block admin_usergroup_main_form %}
+    {{ parent() }}
+
+    {% d3modcfgcheck modid="d3_remote" %}{% endd3modcfgcheck %}
+
+    {% if mod_d3_remote %}
+        <tr>
+            <td class="edittext" style="width: 100px;">
+                <label for="d3loginascustgroup">{{ translate({ ident: "D3_REMOTELOGIN_LACGROUP" }) }}</label>
+            </td>
+            <td class="edittext">
+                <input type="hidden" value="0" name="editval[oxgroups__d3loginascustgroup]">
+                <input id="d3loginascustgroup" type="checkbox" class="editinput" value="1" {% if edit.oxgroups__d3loginascustgroup.value == '1' %}checked{% endif %} name="editval[oxgroups__d3loginascustgroup]" {{ readonly }} {{ disableSharedEdit }}>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_REMOTELOGIN_LACGROUP_DESC"), 'sHelpText': help_text("D3_REMOTELOGIN_LACGROUP_DESC")} %}
+            </td>
+        </tr>
+    {% endif %}
+{% endblock %}
