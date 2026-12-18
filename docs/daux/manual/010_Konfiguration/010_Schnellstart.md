@@ -2,13 +2,12 @@
 title: Schnellstart
 ---
 
-Melden Sie sich mit dem Konto Ihres Kunden im Shop an, ohne dass Sie die Zugangsdaten kennen müssen.  
-Wählen Sie sich dazu das Kundenkonto im Adminbereich.
+Melden Sie sich mit dem Konto Ihres Kunden im Shop an, ohne dessen Zugangsdaten zu kennen. Wählen Sie dazu das Kundenkonto im Adminbereich.
 
-Sie finden dann ein Login-Formular, in welches Sie Ihre Admin-Login-Daten eingeben, um unberechtigten Zugriff zu unterbinden.  
-Senden Sie dieses ab. 
+Im Formular geben Sie die Zugangsdaten desselben Backend-Benutzers ein, mit dem Sie aktuell im Admin angemeldet sind. Dieser Benutzer muss für den Zielshop berechtigt sein. Wenn gemeinsam genutzte Mall-Benutzer deaktiviert sind, muss das Kundenkonto dem Zielshop zugeordnet sein; bei aktivierter Mall-Benutzereinstellung können gemeinsame Kundenkonten shopübergreifend verwendet werden.
 
-Nun öffnet sich in einem neuen Browserfenster Ihr Shopfrontend, in dem Sie schon entsprechend angemeldet sind.  
-Benötigen Sie z.B. für die Durchführung von Bestellungen im Namen des Kunden besondere Zahlarten, können Sie spezielle Kundengruppen anlegen, 
-die ausschließlich und vollautomatisch nur bei der Anmeldung über "Login as Customer" verfügbar sind.  
-Setzen Sie an der jeweiligen Kundengruppe den Haken "Login-as-Customer Gruppe".
+In Enterprise- und B2B-Installationen kann eine Shopauswahl erscheinen, wenn die Mall-Einstellung die Anmeldung gemeinsamer Benutzer in allen Shops erlaubt und das Modul im Zielshop aktiviert und lizenziert ist. Die Auswahl ersetzt nicht die Berechtigungsprüfung: Ihr Backend-Benutzer muss weiterhin für den gewählten Shop freigeschaltet sein.
+
+Beim Absenden wird der kurzlebige Anmeldetoken im Hintergrund erneuert. Sie können das Formular offen lassen; ein Neuladen vor dem Absenden ist nicht nötig. Anschließend öffnet sich das Shopfrontend in einem neuen Browserfenster mit dem Kundenkonto.
+
+Benötigen Sie für Bestellungen im Namen des Kunden besondere Zahlarten, können Sie spezielle Kundengruppen anlegen. Markieren Sie diese mit "Login-as-Customer Gruppe"; sie werden bei der Anmeldung über das Modul automatisch ergänzt. Im Analysemodus werden diese zusätzlichen Gruppen nicht hinzugefügt, sodass die Berechtigungen der regulären Kundenanmeldung erhalten bleiben.

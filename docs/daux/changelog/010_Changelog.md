@@ -8,7 +8,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://git.d3data.de/D3Private/Remotelogin/compare/5.0.0.0...rel_5.x)
+## [Unreleased](https://git.d3data.de/D3Private/Remotelogin/compare/5.1.0.0...rel_5.x)
+
+## [5.1.0.0](https://git.d3data.de/D3Private/Remotelogin/compare/5.0.0.0...5.1.0.0) - 2026-12-17
+### Changed
+- Installierbar in OXID eShop 7.0 bis 7.6.
+- Systemanforderungen ergänzt und Hinweise zu nachträglichen Änderungen der Installationsumgebung aufgenommen.
+
+### Security
+- Frontend-Login mit kurzlebigem, serverseitig einmalig nutzbarem Übergabetoken zwischen Admin- und Frontend-Session abgesichert.
+- Shop- und Zielkundenberechtigungen werden vor dem Sessionwechsel geprüft.
 
 ## [5.0.0.0](https://git.d3data.de/D3Private/Remotelogin/compare/4.0.2.0...5.0.0.0) - 2025-05-27
 **Minor version upgrade notice: there are some backward-incompatible changes to this release.**

@@ -6,6 +6,8 @@ title: Modul im Shop aktivieren
 
 Aktivieren Sie das Modul über den Shopadmin unter [ Erweiterungen ] -> [ Module ]. Klicken Sie nach Auswahl von [ {$menutitle} ] auf den Button [ Aktivieren ].
 
+Bei der Aktivierung führt der D3 Modul-Connector die Modulupdates aus. Warten Sie, bis die Aktualisierung ohne Fehler abgeschlossen ist; dabei wird unter anderem die Tabelle `d3_remotelogin_token` für die kurzlebigen Login-Tokens angelegt.
+
 ### **oder auf der Kommandozeile**
 
 Alternativ können Sie die Modulaktivierung auch auf der Kommandozeile (CLI) im Hauptverzeichnis Ihres Shops (oberhalb des `source`- und `vendor`-Verzeichnisses) durchführen. 

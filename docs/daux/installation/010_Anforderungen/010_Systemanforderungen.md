@@ -12,16 +12,13 @@ title: Systemanforderungen
     * OXID eShop Enterprise Edition (EE)
     * OXID eShop B2B Edition
 * Shopversionen
-    * OXID eShop in Compilation Version 
-      * 7.0.x
-      * 7.1.x
-      * 7.2.x
-* Themes
-    * admin_smarty
-    * admin_twig
+    * OXID eShop Compilation 7.0.x bis 7.6.x
+* Templaterenderer und Themes
+    * Smarty mit admin_smarty
+    * Twig mit admin_twig
 * D3 Modul-Connector ([kostenfrei bei D3 erhältlich](https://www.oxidmodule.com/connector/)) ab Version 7 
 * Installation via [Composer](https://getcomposer.org)
 
 Beachten Sie, dass die Ihnen vorliegende Modulversion entsprechend für Ihre genutzte PHP-Version sowie dem auf Ihrem Server vorhandenen Decoder kompatibel ist. Im Zweifelsfall kontaktieren Sie uns und nennen den für Ihren Shop genutzten Decoder und die PHP-Version.
 
-Kontrollieren Sie bitte auch, ob diese Modulversion für die von Ihnen eingesetzte Shopedition (Professional Edition (PE) oder Enterprise Edition (EE)) ausgelegt ist. 
+Kontrollieren Sie bitte auch, ob diese Modulversion für die von Ihnen eingesetzte Shopedition ausgelegt ist.

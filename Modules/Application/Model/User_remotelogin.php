@@ -17,6 +17,7 @@ namespace D3\Remotelogin\Modules\Application\Model;
 
 use Assert\Assert;
 use Assert\InvalidArgumentException;
+use D3\Remotelogin\Application\Model\LoginToken;
 use D3\ModCfg\Application\Model\Configuration\d3_cfg_mod;
 use D3\ModCfg\Application\Model\Exception\d3_cfg_mod_exception;
 use D3\ModCfg\Application\Model\Exception\d3ShopCompatibilityAdapterException;
@@ -24,6 +25,7 @@ use Doctrine\DBAL\Driver\Exception as DBALDriverException;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Query\QueryBuilder;
 use OxidEsales\Eshop\Application\Model\Groups;
+use OxidEsales\Eshop\Application\Model\Shop;
 use OxidEsales\Eshop\Application\Model\User;
 use OxidEsales\Eshop\Core\Exception\CookieException;
 use OxidEsales\Eshop\Core\Exception\DatabaseConnectionException;
@@ -59,7 +61,13 @@ class User_remotelogin extends User_remotelogin_parent
      * @throws d3ShopCompatibilityAdapterException
      * @throws d3_cfg_mod_exception
      */
-    public function d3extAdminLogin(string $sUser, string $sAdminUser, string $sAdminPassword, bool $blCookie = false): ?bool
+    public function d3extAdminLogin(
+        string $sUser,
+        string $sAdminUser,
+        string $sAdminPassword,
+        bool $blCookie = false,
+        string $loginToken = ''
+    ): ?bool
     {
         try {
             Assert::that(d3_cfg_mod::get($this->_sD3ModId)->isActive())->true();
@@ -73,13 +81,13 @@ class User_remotelogin extends User_remotelogin_parent
             Assert::that($sAdminPassword)->notBlank();
 
             $request = Registry::getRequest();
-            $sShopID = $request->getRequestEscapedParameter('shp') ?: Registry::getConfig()->getShopId();
-            $blAdmin = true;
-
-            if (Registry::getConfig()->isDemoShop() && $this->isAdmin()) {
-                $sAdminUser     = "admin";
-                $sAdminPassword = "admin";
+            $requestedShopId = $request->getRequestEscapedParameter('shp');
+            $requestedShopId = $requestedShopId ?: (string) Registry::getConfig()->getShopId();
+            if (false === ctype_digit((string) $requestedShopId) || (int) $requestedShopId < 1) {
+                $this->d3RejectRemoteLogin();
             }
+            $sShopID = (int) $requestedShopId;
+            $blAdmin = true;
 
             /** New authentication mechanism */
             $passwordHashFromDatabase = $this->getPasswordHashFromDatabase($sAdminUser, $sShopID, $blAdmin);
@@ -96,18 +104,74 @@ class User_remotelogin extends User_remotelogin_parent
                 $method->invokeArgs($loginAdminUser, [ $sAdminUser, $sShopID ]);
             }
 
+            // Do not rely only on the admin-only password query: verify the
+            // loaded principal explicitly before granting customer impersonation.
+            if (
+                false === $userIsAuthenticated
+                || !$loginAdminUser->getId()
+                || 'user' === $loginAdminUser->getFieldData('oxrights')
+            ) {
+                $this->d3RejectRemoteLogin();
+            }
+
+            /** @var Shop $shop */
+            $shop = oxNew(Shop::class);
+            if (false === $shop->load((string) $sShopID) || false === (bool) $shop->getFieldData('oxactive')) {
+                $this->d3RejectRemoteLogin();
+            }
+
+            $adminRights = (string) $loginAdminUser->getFieldData('oxrights');
+            $hasTenantRights = ctype_digit($adminRights) && (int) $adminRights === $sShopID;
+            $hasAssignedShopAdmin = 'oxidadmin' === $adminRights
+                && (string) $loginAdminUser->getFieldData('oxshopid') === (string) $sShopID;
+            if (
+                false === $loginAdminUser->isMallAdmin()
+                && false === $hasTenantRights
+                && false === $hasAssignedShopAdmin
+            ) {
+                $this->d3RejectRemoteLogin();
+            }
+
             /** @var User $accountUser */
             $accountUser = oxNew(User::class);
             if (false === $accountUser->exists($sUser) || false === $accountUser->load($sUser)) {
-                /** @var UserException $e */
-                $e = oxNew(UserException::class, 'EXCEPTION_USER_NOVALIDLOGIN');
-                throw $e;
+                $this->d3RejectRemoteLogin();
             }
+
+            if (
+                false === (bool) Registry::getConfig()->getConfigParam('blMallUsers')
+                && (string) $sShopID !== (string) $accountUser->getFieldData('oxshopid')
+            ) {
+                $this->d3RejectRemoteLogin();
+            }
+
+            $tokenClaims = oxNew(LoginToken::class)->consume($loginToken);
+            if (null === $tokenClaims) {
+                $this->d3RejectRemoteLogin();
+            }
+            if ($loginAdminUser->getId() !== $tokenClaims['adminId']) {
+                $this->d3RejectRemoteLogin();
+            }
+            if ($accountUser->getId() !== $tokenClaims['customerId']) {
+                $this->d3RejectRemoteLogin();
+            }
+
+            // Only log out the current frontend user after all login checks pass.
+            $this->logout();
 
             return $this->_d3SetLogin($accountUser->getId(), $loginAdminUser, $blCookie);
         } catch (InvalidArgumentException) {
             return null;
         }
+    }
+
+    /** Reject the login using the generic frontend error.
+     *
+     * @throws UserException
+     */
+    private function d3RejectRemoteLogin(): void
+    {
+        throw oxNew(UserException::class, 'EXCEPTION_USER_NOVALIDLOGIN');
     }
 
     /**

@@ -17,6 +17,7 @@ namespace D3\Remotelogin\Modules\Application\Controller\Admin;
 
 use Assert\Assert;
 use Assert\InvalidArgumentException;
+use D3\Remotelogin\Application\Model\LoginToken;
 use Doctrine\DBAL\Driver\Exception as DBALDriverException;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -32,6 +33,50 @@ use Psr\Container\NotFoundExceptionInterface;
 
 class UserMain_remotelogin extends UserMain_remotelogin_parent
 {
+    /**
+     * Issue a short-lived token bound to the current admin and selected customer.
+     *
+     * @throws \Doctrine\DBAL\Exception
+     * @throws \Psr\Container\ContainerExceptionInterface
+     * @throws \Psr\Container\NotFoundExceptionInterface
+     */
+    protected function d3CreateRemoteLoginToken(string $customerId): string
+    {
+        $adminId = (string) Registry::getSession()->getVariable('auth');
+        if ('' === $adminId) {
+            return '';
+        }
+
+        return oxNew(LoginToken::class)->issue($adminId, $customerId);
+    }
+
+    /** Issue a fresh one-time token on demand, while this backend session is active. */
+    public function d3RefreshRemoteLoginToken(): void
+    {
+        $request = Registry::getRequest();
+        if (
+            strtoupper($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
+            || false === Registry::getSession()->checkSessionChallenge()
+        ) {
+            $this->d3SendRemoteLoginTokenResponse([]);
+        }
+
+        $customerId = (string) $request->getRequestEscapedParameter('oxid');
+        if ('' === $customerId) {
+            $this->d3SendRemoteLoginTokenResponse([]);
+        }
+
+        $this->d3SendRemoteLoginTokenResponse([
+            'token' => $this->d3CreateRemoteLoginToken($customerId),
+        ]);
+    }
+
+    private function d3SendRemoteLoginTokenResponse(array $response): void
+    {
+        Registry::get(\OxidEsales\Eshop\Core\Header::class)->setHeader('Content-Type: application/json; charset=utf-8');
+        Registry::getUtils()->showMessageAndExit((string) json_encode($response));
+    }
+
     /**
      * @return bool
      * @throws Exception

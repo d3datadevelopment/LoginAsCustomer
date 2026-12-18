@@ -20,10 +20,12 @@
         {{ style({ include: oViewConf.getModuleUrl('d3modcfg_lib', 'out/admin/src/d3_mod_cfg.css') }) }}
         {{ style() }}
         {% set blMallSelect = oView.d3CanDoShopSwitch() %}
-        <div style="left: 50%; top: 15%; position: absolute;">
+        <div style="position: relative;">
+            <br>
             <form name="extLogin" id="editShopChange" action="{{ oViewConf.getBaseDir() }}index.php?cl=start&shp={{ oViewConf.getActiveShopId() }}" method="post" target="_new">
                 <input type="hidden" name="fnc" value="d3extAdminLogin">
                 <input type="hidden" name="lgn_usr" value="{{ oxid }}">
+                <input type="hidden" name="d3_remote_token" value="">
                 <table style="border: 1px solid #BDBDBD;">
                     <tr>
                         <th colspan="2" style="background-color: #C8C8C8;">
@@ -126,6 +128,53 @@
                         </tr>
                     {% endif %}
                 </table>
+            </form>
+            <input type="hidden" id="d3RemoteTokenRefreshUrl" value="{{ oViewConf.getSelfLink()|e('html_attr') }}">
+            <input type="hidden" id="d3RemoteTokenAdminStoken" value="{{ oViewConf.getSessionChallengeToken() }}">
+            <script>
+                (function () {
+                    const form = document.getElementById('editShopChange');
+                    const refreshUrl = new URL(document.getElementById('d3RemoteTokenRefreshUrl').value, window.location.href);
+                    const adminStoken = document.getElementById('d3RemoteTokenAdminStoken').value;
+                    const errorMessage = {{ translate({ ident: "D3_REMOTELOGIN_TOKEN_REFRESH_ERROR" })|json_encode|raw }};
+                    let isRefreshing = false;
+
+                    refreshUrl.searchParams.set('cl', 'user_main');
+                    refreshUrl.searchParams.set('fnc', 'd3RefreshRemoteLoginToken');
+
+                    form.addEventListener('submit', async function (event) {
+                        event.preventDefault();
+                        if (isRefreshing) {
+                            return;
+                        }
+                        isRefreshing = true;
+
+                        try {
+                            const payload = new URLSearchParams({
+                                oxid: form.elements.namedItem('lgn_usr').value,
+                                stoken: adminStoken
+                            });
+                            const response = await fetch(refreshUrl.toString(), {
+                                method: 'POST',
+                                credentials: 'same-origin',
+                                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                body: payload.toString()
+                            });
+                            const result = await response.json();
+                            if (!response.ok || !/^[a-f0-9]{64}$/.test(result.token || '')) {
+                                throw new Error('Token refresh failed');
+                            }
+
+                            form.elements.namedItem('d3_remote_token').value = result.token;
+                            isRefreshing = false;
+                            form.submit();
+                        } catch (error) {
+                            isRefreshing = false;
+                            window.alert(errorMessage);
+                        }
+                    });
+                }());
+            </script>
         </div>
     {% endif %}
 {% endblock %}

@@ -12,6 +12,10 @@ diese Felder in bestehenden Tabellen:
 
 * in Tabelle `oxgroups`:  
   * das Feld `D3LOGINASCUSTGROUP`
+
+sowie diese Tabelle:
+
+* `d3_remotelogin_token` (kurzlebige Login-Übergabetoken)
   
 sowie diese Einträge in bestehenden Tabellen:
 

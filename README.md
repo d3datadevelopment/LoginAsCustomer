@@ -6,6 +6,8 @@
 
 # D³ Login As Customer für OXID eShop
 
+![D3 Logo & Login As Customer Logo](assets/picture.svg)
+
 ## Systemanforderungen:
 - installierter OXID eShop
 - PHP-Version, für die Installationspakete verfügbar sind

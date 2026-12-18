@@ -47,9 +47,13 @@ class UserComponent_remotelogin extends UserComponent_remotelogin_parent
      */
     public function d3extAdminLogin(): string
     {
-        /** @var User $oUser */
-        $oUser = oxNew(User::class);
-        $oUser->logout();
+        $this->setLoginStatus(USER_LOGIN_FAIL);
+
+        if (strtoupper($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            Registry::getUtilsView()->addErrorToDisplay('ERROR_MESSAGE_NON_MATCHING_CSRF_TOKEN');
+
+            return 'user';
+        }
 
         $oRequest = Registry::getRequest();
 
@@ -57,14 +61,13 @@ class UserComponent_remotelogin extends UserComponent_remotelogin_parent
         $sAdmUser  = $oRequest->getRequestEscapedParameter('lgn_admusr');
         $sPassword = $oRequest->getRequestEscapedParameter('lgn_admpwd');
         $sCookie   = (bool) $oRequest->getRequestEscapedParameter('lgn_cook');
-
-        $this->setLoginStatus(USER_LOGIN_FAIL);
+        $sToken    = (string) $oRequest->getRequestEscapedParameter('d3_remote_token');
 
         // trying to log in user
         try {
             /** @var User_remotelogin $oUser */
             $oUser = oxNew(User::class);
-            if ($oUser->d3extAdminLogin($sUser, $sAdmUser, $sPassword, $sCookie)) {
+            if ($oUser->d3extAdminLogin($sUser, $sAdmUser, $sPassword, $sCookie, $sToken)) {
                 $this->setLoginStatus(USER_LOGIN_SUCCESS);
             } else {
                 $this->setLoginStatus(USER_LOGIN_FAIL);
