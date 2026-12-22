@@ -1,2 +1,47 @@
-<?php ?><?php /** This Software is the property of D³ Data Development and is protected by copyright law - it is NOT Freeware.  Any unauthorized use of this software without a valid license key is a violation of the license agreement and will be prosecuted by civil and criminal law.  Inhaber: Thomas Dartsch Alle Rechte vorbehalten  @package LoginAsCustomer @version 5.1.0.0 SourceGuardian (18.12.2026) @author  Daniel Seifert support@shopmodule.com @copyright (C) 2026, D3 Data Development @see https://www.d3data.de */ ?><?php
-if(!function_exists('sg_load')){$__v=phpversion();$__x=explode('.',$__v);$__v2=$__x[0].'.'.(int)$__x[1];$__u=strtolower(substr(php_uname(),0,3));$__ts=(@constant('PHP_ZTS') || @constant('ZEND_THREAD_SAFE')?'ts':'');$__f=$__f0='ixed.'.$__v2.$__ts.'.'.$__u;$__ff=$__ff0='ixed.'.$__v2.'.'.(int)$__x[2].$__ts.'.'.$__u;$__ed=@ini_get('extension_dir');$__e=$__e0=@realpath($__ed);$__dl=function_exists('dl') && function_exists('file_exists') && @ini_get('enable_dl') && !@ini_get('safe_mode');if($__dl && $__e && version_compare($__v,'5.2.5','<') && function_exists('getcwd') && function_exists('dirname')){$__d=$__d0=getcwd();if(@$__d[1]==':') {$__d=str_replace('\\','/',substr($__d,2));$__e=str_replace('\\','/',substr($__e,2));}$__e.=($__h=str_repeat('/..',substr_count($__e,'/')));$__f='/ixed/'.$__f0;$__ff='/ixed/'.$__ff0;while(!file_exists($__e.$__d.$__ff) && !file_exists($__e.$__d.$__f) && strlen($__d)>1){$__d=dirname($__d);}if(file_exists($__e.$__d.$__ff)) dl($__h.$__d.$__ff); else if(file_exists($__e.$__d.$__f)) dl($__h.$__d.$__f);}if(!function_exists('sg_load') && $__dl && $__e0){if(file_exists($__e0.'/'.$__ff0)) dl($__ff0); else if(file_exists($__e0.'/'.$__f0)) dl($__f0);}if(!function_exists('sg_load')){$__ixedurl='https://www.sourceguardian.com/loaders/download.php?php_v='.urlencode($__v).'&php_ts='.($__ts?'1':'0').'&php_is='.@constant('PHP_INT_SIZE').'&os_s='.urlencode(php_uname('s')).'&os_r='.urlencode(php_uname('r')).'&os_m='.urlencode(php_uname('m'));$__sapi=php_sapi_name();if(!$__e0) $__e0=$__ed;if(function_exists('php_ini_loaded_file')) $__ini=php_ini_loaded_file(); else $__ini='php.ini';if((substr($__sapi,0,3)=='cgi')||($__sapi=='cli')||($__sapi=='embed')){$__msg="\nPHP script '".__FILE__."' is protected by SourceGuardian and requires a SourceGuardian loader '".$__f0."' to be installed.\n\n1) Download the required loader '".$__f0."' from the SourceGuardian site: ".$__ixedurl."\n2) Install the loader to ";if(isset($__d0)){$__msg.=$__d0.DIRECTORY_SEPARATOR.'ixed';}else{$__msg.=$__e0;if(!$__dl){$__msg.="\n3) Edit ".$__ini." and add 'extension=".$__f0."' directive";}}$__msg.="\n\n";}else{$__msg="<html><body>PHP script '".__FILE__."' is protected by <a href=\"https://www.sourceguardian.com/\">SourceGuardian</a> and requires a SourceGuardian loader '".$__f0."' to be installed.<br><br>1) <a href=\"".$__ixedurl."\" target=\"_blank\">Click here</a> to download the required '".$__f0."' loader from the SourceGuardian site<br>2) Install the loader to ";if(isset($__d0)){$__msg.=$__d0.DIRECTORY_SEPARATOR.'ixed';}else{$__msg.=$__e0;if(!$__dl){$__msg.="<br>3) Edit ".$__ini." and add 'extension=".$__f0."' directive<br>4) Restart the web server";}}$__msg.="</body></html>";}die($__msg);exit();}}return sg_load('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');
+<?php
+
+/**
+ * Copyright (c) D3 Data Development (Inh. Thomas Dartsch)
+ *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * https://www.d3data.de
+ *
+ * @copyright (C) D3 Data Development (Inh. Thomas Dartsch)
+ * @author    D3 Data Development - Daniel Seifert <info@shopmodule.com>
+ * @link      https://www.oxidmodule.com
+ */
+
+// @codeCoverageIgnoreStart
+
+namespace D3\Remotelogin\Setup;
+
+use D3\ModCfg\Application\Model\Exception\d3ShopCompatibilityAdapterException;
+use D3\ModCfg\Application\Model\Install\d3install;
+use Doctrine\DBAL\DBALException;
+use OxidEsales\Eshop\Core\Exception\DatabaseConnectionException;
+use OxidEsales\Eshop\Core\Exception\DatabaseErrorException;
+use OxidEsales\Eshop\Core\Exception\StandardException;
+use OxidEsales\Eshop\Core\Exception\SystemComponentException;
+
+class Events
+{
+    /**
+     * @throws d3ShopCompatibilityAdapterException
+     * @throws DBALException
+     * @throws DatabaseConnectionException
+     * @throws DatabaseErrorException
+     * @throws StandardException
+     * @throws SystemComponentException
+     */
+    public static function onActivate()
+    {
+        d3install::checkUpdateStart();
+    }
+
+    public static function onDeactivate()
+    {
+    }
+}
+// @codeCoverageIgnoreEnd
